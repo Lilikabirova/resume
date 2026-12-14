@@ -69,7 +69,6 @@
   nav.tabs button:hover{border-color:var(--accent)}
   nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 
-  /* ВАЖНО: убираем перекрытие первой панели */
   section.panel{display:none;animation:fade .35s; margin-top:0; padding-top:0; position:relative; z-index:1}
   section.panel.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -190,7 +189,6 @@
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
-  /* ===== PRINT: показываем всё, что есть на странице ===== */
   @media print{
     body{background:#fff;color:#000}
     .wrap{max-width:100%;padding:0}
@@ -203,7 +201,6 @@
     .chip-tip{display:none!important}
     .radar-wrap,.heatmap-wrap{page-break-inside:avoid}
     footer{display:block !important}
-    /* Убираем анимации и фиксированные позиции для печати */
     .gantt-layout{min-width:0}
     .heatmap{min-width:0; width:100%}
     .heatmap .rot{height:auto; writing-mode:horizontal-tb; transform:none}
@@ -239,7 +236,7 @@
     <div class="stat"><div class="num" data-count="4" data-suffix=" г 7 мес">0</div><div class="lbl">Опыт работы</div></div>
     <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Компании (аналитика)</div></div>
     <div class="stat"><div class="num" data-count="30" data-suffix="+">0</div><div class="lbl">Навыков</div></div>
-    <div class="stat"><div class="num" data-count="6">0</div><div class="lbl">Сертификатов</div></div>
+    <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Сертификатов</div></div>
   </div>
 
   <nav class="tabs">
@@ -365,7 +362,6 @@
     <div class="card">
       <h2>Языки</h2>
       <div id="langs"></div>
-      <!-- Сертификат JLPT перенесён сюда -->
       <div class="course" style="margin-top:14px; border-top:1px dashed var(--border); border-bottom:none; padding-bottom:0;">
         <span class="year">2026</span>
         <span>JLPT N4 (Японский язык) <span class="cert-badge">Подтвержден</span></span>
@@ -431,26 +427,55 @@
   <section class="panel" id="courses">
     <div class="card">
       <h2>Сертификаты и курсы</h2>
+
       <div class="course">
         <span class="year">2026</span>
-        <span>Принятие решений на основе данных. Машинное обучение для бизнеса — KARPOV.COURSES <span class="cert-badge">Сертификат</span></span>
-        <button class="cert-btn" onclick="openModal('cert-ml.jpg')">Смотреть</button>
+        <span>Data Analyst — karpov.courses (№AC252099) <span class="cert-badge">Сертификат</span></span>
+        <button class="cert-btn" onclick="openModal('cert-da.jpg')">Смотреть</button>
       </div>
+
       <div class="course">
         <span class="year">2026</span>
         <span>Data Driven Decision Making. Data Science — karpov.courses <span class="cert-badge">Сертификат</span></span>
         <button class="cert-btn" onclick="openModal('cert-ds.jpg')">Смотреть</button>
       </div>
+
       <div class="course">
         <span class="year">2026</span>
         <span>Управление проектами по анализу данных — АНО ДПО «Корпоративный университет Сбербанка» <span class="cert-badge">Сертификат</span></span>
         <button class="cert-btn" onclick="openModal('cert-pm.jpg')">Смотреть</button>
       </div>
+
       <div class="course">
         <span class="year">2026</span>
         <span>Основы Python — АНО ДПО «Корпоративный университет Сбербанка» <span class="cert-badge">Сертификат</span></span>
         <button class="cert-btn" onclick="openModal('cert-python.jpg')">Смотреть</button>
       </div>
+
+      <div class="course">
+        <span class="year">2023</span>
+        <span>Business Intelligence Analytics Specialization — SkillFactory <span class="cert-badge">Сертификат</span></span>
+        <button class="cert-btn" onclick="openModal('cert-sf-bi.jpg')">Смотреть</button>
+      </div>
+
+      <div class="course">
+        <span class="year">2023</span>
+        <span>SQL Training Course — SkillFactory <span class="cert-badge">Сертификат</span></span>
+        <button class="cert-btn" onclick="openModal('cert-sf-sql.jpg')">Смотреть</button>
+      </div>
+
+      <div class="course">
+        <span class="year">2023</span>
+        <span>Google Sheets Training Course — SkillFactory <span class="cert-badge">Сертификат</span></span>
+        <button class="cert-btn" onclick="openModal('cert-sf-sheets.jpg')">Смотреть</button>
+      </div>
+
+      <div class="course">
+        <span class="year">2023</span>
+        <span>Менеджмент для начинающих руководителей — Школа менеджмента «Академика» <span class="cert-badge">Сертификат</span></span>
+        <button class="cert-btn" onclick="openModal('cert-academika.jpg')">Смотреть</button>
+      </div>
+
       <div class="course">
         <span class="year">2025</span>
         <span>Основы работы с СУБД Greenplum — АНО ДПО «Корпоративный университет Сбербанка» <span class="cert-badge">Сертификат</span></span>
@@ -547,8 +572,7 @@ const jobs = [
       "Анализ эффективности работы клиентского сервиса; ведение матрицы метрик эффективности КС.",
       "Оптимизация и автоматизация отчётности руководителей; ad-hoc выгрузки.",
       "Ведение многоуровневых проектов, затрагивающих 3 и более отдела."
-    ],
-    leaveReason:"Желание перехода на удалённую работу."
+    ]
   },
   {
     title:"Аналитик",
@@ -566,8 +590,7 @@ const jobs = [
       "Автоматизация ежедневной рутины и рассылок на Python (Helicopter).",
       "Расчёт KPI команд поддержки в Excel; ведение задач и бэклога в Jira; документация в Confluence."
     ],
-    achievements:"Построила матрицу метрик клиентского сервиса; оптимизировала существующие витрины данных; с нуля собрала документацию по направлению клиентского сервиса.",
-    leaveReason:"Желание перехода на удалённую работу."
+    achievements:"Построила матрицу метрик клиентского сервиса; оптимизировала существующие витрины данных; с нуля собрала документацию по направлению клиентского сервиса."
   },
   {
     title:"Аналитик данных (6 мес)",
@@ -582,8 +605,7 @@ const jobs = [
       "Создание документации по отчётам и витринам.",
       "Брифы с заказчиками аналитики, составление шаблонов будущих отчётов, презентация, тестирование."
     ],
-    achievements:"Собрала отчёт по бренд-аналитике; оптимизировала отчёт для сторонних подрядчиков в Metabase; собрала с нуля отчёт по опросам HR-направления.",
-    leaveReason:"Желание перехода на удалённую работу."
+    achievements:"Собрала отчёт по бренд-аналитике; оптимизировала отчёт для сторонних подрядчиков в Metabase; собрала с нуля отчёт по опросам HR-направления."
   },
   {
     title:"Руководитель команды координаторов",
@@ -598,8 +620,7 @@ const jobs = [
       "Проведение обучающих и корректирующих мероприятий для новых и действующих сотрудников.",
       "Контроль выполнения плановых показателей; мотивация и пристраивание ИПР сотрудников."
     ],
-    achievements:"Ввела инструменты автоматизации работы координаторов (DS, DA); сократила время анализа трека студента; реализовала проекты «Наставничество», «Онбординг координаторов», «Сетка координаторов».",
-    leaveReason:"Желание перехода на удалённую работу."
+    achievements:"Ввела инструменты автоматизации работы координаторов (DS, DA); сократила время анализа трека студента; реализовала проекты «Наставничество», «Онбординг координаторов», «Сетка координаторов»."
   }
 ];
 
@@ -915,4 +936,4 @@ function closeModal(e) {
 }
 </script>
 </body>
-  </html>
+</html>
