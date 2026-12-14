@@ -182,6 +182,13 @@
   .cert-btn:hover{border-color:var(--accent);color:var(--accent)}
 
   /* Портфолио */
+  .portfolio-disclaimer{
+    font-size:13px; color:var(--muted); background:var(--chip);
+    border-left:3px solid var(--accent); border-radius:8px;
+    padding:12px 16px; margin-bottom:16px; line-height:1.55;
+  }
+  .portfolio-disclaimer strong{ color:var(--text); }
+
   .portfolio-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
   .portfolio-filter button{border:1px solid var(--border);background:var(--chip);color:var(--text);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px;transition:.2s}
   .portfolio-filter button:hover{border-color:var(--accent)}
@@ -212,6 +219,17 @@
   .portfolio-shot:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
   .portfolio-shot img{width:100%;height:170px;object-fit:cover;display:block}
   .portfolio-shot .caption{font-size:12px;color:var(--muted);padding:8px 10px;text-align:center}
+
+  /* Картинка внутри текста задачи */
+  .inline-shot{
+    margin: 10px 0 14px; max-width: 560px;
+    background: var(--chip); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; cursor: pointer;
+    transition: .2s;
+  }
+  .inline-shot:hover{ border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+  .inline-shot img{ width: 100%; display: block; }
+  .inline-shot .caption{ font-size: 12px; color: var(--muted); padding: 6px 10px; text-align: center; }
 
   /* SQL-блок */
   .sql-details{margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--chip);overflow:hidden}
@@ -596,6 +614,14 @@
     <div class="card">
       <h2>Портфолио</h2>
 
+      <!-- Дисклеймер -->
+      <div class="portfolio-disclaimer">
+        <strong>Важно:</strong> большинство проектов, выполненных в рабочем процессе, защищены NDA и не могут быть опубликованы.
+        Поэтому в портфолио представлены преимущественно учебные проекты — они демонстрируют методологию работы с данными,
+        владение инструментами (SQL, Power BI, Google Sheets, Metabase) и умение доводить анализ до выводов и рекомендаций.
+        Рабочие результаты и структуру дашбордов могу подробно обсудить на собеседовании.
+      </div>
+
       <div class="portfolio-filter" id="portfolioFilter">
         <button class="active" data-filter="all">Все</button>
         <button data-filter="Power BI">Power BI</button>
@@ -615,8 +641,8 @@
 
       <div id="portfolioList">
 
-        <!-- Кейс 1 -->
-        <div class="portfolio-item" data-tags="Power BI SQL DAX Продуктовая аналитика">
+        <!-- Кейс 1: 3 картинки -->
+        <div class="portfolio-item" data-tags="Power BI SQL DAX Продуктовая аналитика Визуализация">
           <div class="portfolio-head" onclick="togglePortfolio(this)">
             <div class="portfolio-head-top">
               <div class="portfolio-title">Дашборд в Power BI: Аналитика контента и SMM-мониторинг</div>
@@ -651,16 +677,12 @@
                 <img src="dash-pbi-3.jpg" alt="Дашборд Power BI — курсы, теги, таблица">
                 <div class="caption">Курсы, предметные теги и таблица публикаций</div>
               </div>
-              <div class="portfolio-shot" onclick="openModal('dash-pbi-4.jpg')">
-                <img src="dash-pbi-4.jpg" alt="Дашборд Power BI — новости, объявления, текст">
-                <div class="caption">Новости и объявления, таблица, текст сообщений</div>
-              </div>
             </div>
           </div>
         </div>
 
         <!-- Кейс 2 -->
-        <div class="portfolio-item" data-tags="Power BI SQL Витрины данных Продуктовая аналитика">
+        <div class="portfolio-item" data-tags="Power BI SQL Витрины данных Продуктовая аналитика Визуализация">
           <div class="portfolio-head" onclick="togglePortfolio(this)">
             <div class="portfolio-head-top">
               <div class="portfolio-title">Дашборд для внешних подрядчиков в Power BI</div>
@@ -844,7 +866,7 @@
           </div>
         </div>
 
-        <!-- Кейс 6 -->
+        <!-- Кейс 6: картинки внутри текста -->
         <div class="portfolio-item" data-tags="Google Sheets SQL Metabase Учебный проект Визуализация">
           <div class="portfolio-head" onclick="togglePortfolio(this)">
             <div class="portfolio-head-top">
@@ -870,6 +892,7 @@
                 <li>Проконтролировать логистику компании: все ли заказы доставляются в срок и в каком штате лучше открыть офлайн-магазин.</li>
               </ul>
 
+              <!-- Задача 1 -->
               <p><strong>Задача 1. Динамика продаж и распределение выручки</strong></p>
               <details class="sql-details">
                 <summary>SQL: выручка по месяцам</summary>
@@ -881,6 +904,11 @@ JOIN sql.store_delivery sd ON sc.order_id=sd.order_id
 GROUP BY 1
 ORDER BY 1</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-1.jpg')">
+                <img src="bp-1.jpg" alt="Динамика выручки">
+                <div class="caption">Динамика выручки 2017–2020</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: выручка по категориям и подкатегориям</summary>
                 <pre><code>SELECT sp.category,
@@ -891,6 +919,11 @@ JOIN sql.store_carts sc ON sp.product_id=sc.product_id
 GROUP BY 1, 2
 ORDER BY 3 DESC</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-2.jpg')">
+                <img src="bp-2.jpg" alt="Выручка по подкатегориям">
+                <div class="caption">Распределение выручки по подкатегориям</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: топ-25 товаров по выручке</summary>
                 <pre><code>WITH total_revenue AS
@@ -910,8 +943,14 @@ GROUP BY 1
 ORDER BY 2 DESC
 LIMIT 25</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-3.jpg')">
+                <img src="bp-3.jpg" alt="Топ-25 товаров">
+                <div class="caption">Топ-25 товаров по выручке</div>
+              </div>
+
               <p class="bp-conclusion"><strong>Выводы:</strong> выручка растёт относительно 2017 года; заметна сезонность — просадка в январе, пик с сентября по декабрь. Самая продаваемая категория — офисная техника, самые выгодные подкатегории — стулья и телефоны.</p>
 
+              <!-- Задача 2 -->
               <p><strong>Задача 2. Портрет клиента</strong></p>
               <details class="sql-details">
                 <summary>SQL: количество клиентов и выручка по категориям</summary>
@@ -925,6 +964,15 @@ JOIN sql.store_products sp ON sc.product_id=sp.product_id
 GROUP BY 1
 ORDER BY 3 DESC</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-4.jpg')">
+                <img src="bp-4.jpg" alt="Выручка по типам клиентов">
+                <div class="caption">Выручка по типам клиентов (81% Corporate)</div>
+              </div>
+              <div class="inline-shot" onclick="openModal('bp-5.jpg')">
+                <img src="bp-5.jpg" alt="Количество клиентов по категориям">
+                <div class="caption">Количество клиентов (81,3% B2B)</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: новые B2B-клиенты по месяцам</summary>
                 <pre><code>WITH month_first_order AS
@@ -939,6 +987,11 @@ SELECT first_date,
 FROM month_first_order
 GROUP BY 1</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-6.jpg')">
+                <img src="bp-6.jpg" alt="Новые B2B-клиенты по месяцам">
+                <div class="caption">Динамика новых B2B-клиентов</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: среднее/макс/мин число товаров в B2B-заказе</summary>
                 <pre><code>WITH quantity_unique_product_b2b AS
@@ -956,6 +1009,11 @@ SELECT avg(quantity_unique),
        min(quantity_unique)
 FROM quantity_unique_product_b2b</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-7.jpg')">
+                <img src="bp-7.jpg" alt="Товары в B2B-заказе">
+                <div class="caption">Среднее/макс/мин товаров в B2B-заказе</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: средняя/макс/мин сумма B2B-заказа</summary>
                 <pre><code>with sum_revenue as
@@ -973,6 +1031,11 @@ Select avg(revenue),
        min(revenue)
 from sum_revenue</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-8.jpg')">
+                <img src="bp-8.jpg" alt="Сумма B2B-заказа">
+                <div class="caption">Средняя/макс/мин сумма B2B-заказа</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: среднее число офисов у B2B-клиента</summary>
                 <pre><code>WITH various_offices AS
@@ -987,8 +1050,14 @@ SELECT round(avg(quantity_offices)),
        min(quantity_offices)
 FROM various_offices</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-9.jpg')">
+                <img src="bp-9.jpg" alt="Офисы B2B-клиента">
+                <div class="caption">Среднее число офисов у B2B-клиента</div>
+              </div>
+
               <p class="bp-conclusion"><strong>Выводы:</strong> корпоративные клиенты приносят 81% выручки и составляют 81,3% клиентов. Средний заказ B2B — 10 780,75 у.е. из 14 товаров; в среднем у клиента 6 офисов. С января 2018 года приток новых B2B-клиентов резко сократился — рекомендовано усилить привлечение.</p>
 
+              <!-- Задача 3 -->
               <p><strong>Задача 3. Логистика и выбор штата</strong></p>
               <details class="sql-details">
                 <summary>SQL: % успешных доставок по типам</summary>
@@ -1019,6 +1088,11 @@ JOIN late_orders_status los ON sd.order_id=los.order_id
 GROUP BY 1
 ORDER BY 4</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-10.jpg')">
+                <img src="bp-10.jpg" alt="Успешные доставки">
+                <div class="caption">% успешных доставок по типам</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: опоздания Second Class по кварталам</summary>
                 <pre><code>WITH late_orders_status AS
@@ -1047,6 +1121,15 @@ WHERE sd.ship_mode='Second Class'
 GROUP BY 1, 2
 ORDER BY 3 DESC</code></pre>
               </details>
+              <div class="inline-shot" onclick="openModal('bp-11.jpg')">
+                <img src="bp-11.jpg" alt="Опоздания по кварталам">
+                <div class="caption">Опоздания Second Class по кварталам</div>
+              </div>
+              <div class="inline-shot" onclick="openModal('bp-12.jpg')">
+                <img src="bp-12.jpg" alt="Опоздания по годам">
+                <div class="caption">Опоздания по годам</div>
+              </div>
+
               <details class="sql-details">
                 <summary>SQL: доставки по штатам</summary>
                 <pre><code>SELECT state,
@@ -1063,25 +1146,20 @@ FROM sql.store_delivery
 GROUP BY 1
 ORDER BY 2 DESC</code></pre>
               </details>
-              <p class="bp-conclusion"><strong>Выводы:</strong> меньше всего успешных доставок у Second Class; опоздания растут в пиковые сезоны. Лидеры по заказам — Калифорния и Нью-Йорк. Если цель открытия офлайн-магазина — сократить опоздания, выбрать Нью-Йорк; если увеличить продажи — Калифорнию.</p>
-            </div>
+              <div class="inline-shot" onclick="openModal('bp-13.jpg')">
+                <img src="bp-13.jpg" alt="Заказы по штатам">
+                <div class="caption">Количество заказов по штатам</div>
+              </div>
+              <div class="inline-shot" onclick="openModal('bp-14.jpg')">
+                <img src="bp-14.jpg" alt="Карта — опоздавшие доставки">
+                <div class="caption">Карта США — опоздавшие доставки</div>
+              </div>
+              <div class="inline-shot" onclick="openModal('bp-15.jpg')">
+                <img src="bp-15.jpg" alt="Карта — продажи по штатам">
+                <div class="caption">Карта США — продажи по штатам</div>
+              </div>
 
-            <div class="portfolio-grid">
-              <div class="portfolio-shot" onclick="openModal('bp-1.jpg')"><img src="bp-1.jpg" alt="bp1"><div class="caption">Динамика выручки 2017–2020</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-2.jpg')"><img src="bp-2.jpg" alt="bp2"><div class="caption">Распределение выручки по подкатегориям</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-3.jpg')"><img src="bp-3.jpg" alt="bp3"><div class="caption">Топ-25 товаров по выручке</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-4.jpg')"><img src="bp-4.jpg" alt="bp4"><div class="caption">Выручка по типам клиентов (81% Corporate)</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-5.jpg')"><img src="bp-5.jpg" alt="bp5"><div class="caption">Количество клиентов (81,3% B2B)</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-6.jpg')"><img src="bp-6.jpg" alt="bp6"><div class="caption">Динамика новых B2B-клиентов</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-7.jpg')"><img src="bp-7.jpg" alt="bp7"><div class="caption">Среднее/макс/мин товаров в B2B-заказе</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-8.jpg')"><img src="bp-8.jpg" alt="bp8"><div class="caption">Средняя/макс/мин сумма B2B-заказа</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-9.jpg')"><img src="bp-9.jpg" alt="bp9"><div class="caption">Среднее число офисов у B2B-клиента</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-10.jpg')"><img src="bp-10.jpg" alt="bp10"><div class="caption">% успешных доставок по типам</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-11.jpg')"><img src="bp-11.jpg" alt="bp11"><div class="caption">Опоздания Second Class по кварталам</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-12.jpg')"><img src="bp-12.jpg" alt="bp12"><div class="caption">Опоздания по годам</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-13.jpg')"><img src="bp-13.jpg" alt="bp13"><div class="caption">Количество заказов по штатам</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-14.jpg')"><img src="bp-14.jpg" alt="bp14"><div class="caption">Карта США — опоздавшие доставки</div></div>
-              <div class="portfolio-shot" onclick="openModal('bp-15.jpg')"><img src="bp-15.jpg" alt="bp15"><div class="caption">Карта США — продажи по штатам</div></div>
+              <p class="bp-conclusion"><strong>Выводы:</strong> меньше всего успешных доставок у Second Class; опоздания растут в пиковые сезоны. Лидеры по заказам — Калифорния и Нью-Йорк. Если цель открытия офлайн-магазина — сократить опоздания, выбрать Нью-Йорк; если увеличить продажи — Калифорнию.</p>
             </div>
           </div>
         </div>
