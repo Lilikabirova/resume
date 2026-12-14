@@ -135,6 +135,7 @@
 
   .pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:center;margin:8px 0}
   .pipe-step{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;min-width:140px;flex:1;display:flex;flex-direction:column}
+  .pipe-step .icon{font-size:22px}
   .pipe-step .lbl{font-weight:600;font-size:14px;margin-top:4px}
   .pipe-step .tools{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5;flex:1}
   .pipe-arrow{color:var(--accent);font-size:20px;font-weight:700;align-self:center}
@@ -160,8 +161,6 @@
   .mgmt-item{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:14px}
   .mgmt-item .title{font-weight:700;color:var(--accent);font-size:14px;margin-bottom:6px}
   .mgmt-item .desc{font-size:13px}
-  .mgmt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .mgmt-tags span{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:11.5px}
 
   .soft-list{display:flex;flex-direction:column;gap:12px}
   .soft-item{display:flex;gap:12px;align-items:flex-start}
@@ -182,6 +181,53 @@
   .cert-btn{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--text);transition:.2s;margin-left:auto}
   .cert-btn:hover{border-color:var(--accent);color:var(--accent)}
 
+  /* Портфолио */
+  .portfolio-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .portfolio-filter button{border:1px solid var(--border);background:var(--chip);color:var(--text);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px;transition:.2s}
+  .portfolio-filter button:hover{border-color:var(--accent)}
+  .portfolio-filter button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+  .portfolio-item{border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:.2s}
+  .portfolio-item:hover{border-color:var(--accent)}
+  .portfolio-head{padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+  .portfolio-head-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .portfolio-title{font-weight:700;font-size:17px}
+  .portfolio-date{font-size:12px;color:var(--muted);white-space:nowrap}
+  .portfolio-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .portfolio-tags span{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:11.5px}
+  .portfolio-chevron{font-size:14px;color:var(--accent);transition:transform .3s;margin-left:auto}
+  .portfolio-item.open .portfolio-chevron{transform:rotate(180deg)}
+
+  .portfolio-body{display:none;padding:0 18px 18px 18px}
+  .portfolio-item.open .portfolio-body{display:block}
+
+  .portfolio-desc{font-size:14px;margin-bottom:14px}
+  .portfolio-desc p{margin:0 0 8px}
+  .portfolio-desc ul,.portfolio-desc ol{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.6}
+  .portfolio-desc strong{color:var(--text)}
+  .portfolio-desc code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12px}
+
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .portfolio-shot{background:var(--chip);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s}
+  .portfolio-shot:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  .portfolio-shot img{width:100%;height:170px;object-fit:cover;display:block}
+  .portfolio-shot .caption{font-size:12px;color:var(--muted);padding:8px 10px;text-align:center}
+
+  /* SQL-блок */
+  .sql-details{margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--chip);overflow:hidden}
+  .sql-details summary{cursor:pointer;padding:10px 14px;font-size:13px;font-weight:600;color:var(--accent);user-select:none;list-style:none;display:flex;align-items:center;gap:8px}
+  .sql-details summary::-webkit-details-marker{display:none}
+  .sql-details summary::before{content:"▸";font-size:12px;transition:transform .2s;display:inline-block}
+  .sql-details[open] summary::before{transform:rotate(90deg)}
+  .sql-details pre{margin:0;padding:12px 14px;background:var(--card);border-top:1px solid var(--border);overflow-x:auto;font-family:'Consolas','Courier New',monospace;font-size:12px;line-height:1.55;color:var(--text);white-space:pre;tab-size:2}
+  .bp-conclusion{font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0;background:var(--chip);border-radius:6px}
+
+  /* Другие проекты */
+  .other-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .other-item{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .other-item .title{font-weight:700;color:var(--accent);font-size:14px;margin-bottom:6px}
+  .other-item .desc{font-size:13px}
+
   .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(20,15,10,.85);align-items:center;justify-content:center;padding:20px}
   .modal.show{display:flex}
   .modal-content{max-width:90%;max-height:90%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -192,18 +238,21 @@
   @media print{
     body{background:#fff;color:#000}
     .wrap{max-width:100%;padding:0}
-    .action-btn,.theme-btn,nav.tabs,.search-box,.cert-btn{display:none!important}
-    section.panel{display:block!important; page-break-inside:auto; margin-bottom:20px; animation:none}
-    .card{box-shadow:none;border:1px solid #ccc; break-inside:avoid; margin-bottom:12px}
+    .action-btn,.theme-btn,nav.tabs,.search-box,.cert-btn,.portfolio-filter{display:none!important}
+    section.panel{display:block!important;page-break-inside:auto;margin-bottom:20px;animation:none}
+    .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:12px}
     .gantt{page-break-inside:avoid}
-    .gantt-labels{position:static !important}
-    .chips{display:flex !important; flex-wrap:wrap}
+    .gantt-labels{position:static!important}
+    .chips{display:flex!important;flex-wrap:wrap}
     .chip-tip{display:none!important}
     .radar-wrap,.heatmap-wrap{page-break-inside:avoid}
-    footer{display:block !important}
+    footer{display:block!important}
     .gantt-layout{min-width:0}
-    .heatmap{min-width:0; width:100%}
-    .heatmap .rot{height:auto; writing-mode:horizontal-tb; transform:none}
+    .heatmap{min-width:0;width:100%}
+    .heatmap .rot{height:auto;writing-mode:horizontal-tb;transform:none}
+    .portfolio-item{break-inside:avoid}
+    .portfolio-body{display:block!important}
+    .sql-details{break-inside:avoid}
   }
 </style>
 </head>
@@ -225,6 +274,7 @@
         <span>+7 (996) 582-90-46</span>
         <span><a href="mailto:lilikabirova@gmail.com">lilikabirova@gmail.com</a></span>
         <span><a href="https://t.me/lilikabirova" target="_blank">@lilikabirova</a></span>
+        <span><a href="https://www.linkedin.com/in/lilikabirova/" target="_blank">LinkedIn</a></span>
         <span>Москва</span>
         <span>Только удалёнка</span>
         <span>Гражданство РФ</span>
@@ -242,14 +292,13 @@
   <nav class="tabs">
     <button class="active" data-tab="about">Обо мне</button>
     <button data-tab="experience">Опыт</button>
-    <button data-tab="management">Управление</button>
+    <button data-tab="management">Управление и Soft Skills</button>
     <button data-tab="skills">Навыки</button>
-    <button data-tab="soft">Soft Skills</button>
-    <button data-tab="education">Образование</button>
-    <button data-tab="courses">Сертификаты</button>
-    <button data-tab="early">Ранний опыт</button>
+    <button data-tab="education">Образование и сертификаты</button>
+    <button data-tab="portfolio">Портфолио</button>
   </nav>
 
+  <!-- ABOUT -->
   <section class="panel active" id="about">
     <div class="card">
       <h2>Обо мне</h2>
@@ -266,26 +315,31 @@
       <h2>Пайплайн работы с данными</h2>
       <div class="pipeline">
         <div class="pipe-step">
+          <div class="icon">🌾</div>
           <div class="lbl">Сбор</div>
           <div class="tools">Python, SQL, API, pandas, Google Sheets</div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
+          <div class="icon">🍂</div>
           <div class="lbl">Очистка / подготовка</div>
           <div class="tools">pandas, PySpark, Spark, Python, SQL</div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
+          <div class="icon">🪵</div>
           <div class="lbl">Хранение</div>
           <div class="tools">Greenplum, ClickHouse, PostgreSQL, Hadoop, Apache Airflow</div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
+          <div class="icon">🕯</div>
           <div class="lbl">Анализ</div>
           <div class="tools">SQL, Python, математическая статистика, анализ данных, витрины</div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
+          <div class="icon">📜</div>
           <div class="lbl">Визуализация</div>
           <div class="tools">Tableau, Power BI, Metabase, Redash, Git</div>
         </div>
@@ -298,14 +352,71 @@
     </div>
   </section>
 
+  <!-- EXPERIENCE -->
   <section class="panel" id="experience">
     <div class="card">
       <h2>Опыт работы (Аналитика) — Gantt-таймлайн</h2>
       <div class="gantt" id="ganttContainer"></div>
       <div class="job-box" id="jobBox"></div>
     </div>
+
+    <div class="card">
+      <h2>Менторство и вебинары</h2>
+      <div class="early-item">
+        <div class="early-title">Ментор на курсе «Аналитика данных», блок «Google Sheets» и ведущий вебинаров</div>
+        <div class="early-company">SkillFactory</div>
+        <div class="early-meta">С августа 2023 — настоящее время</div>
+        <div class="early-desc">
+          Проведение вебинаров по темам:
+          <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6;">
+            <li>Юнит-экономика</li>
+            <li>Когортный анализ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ранний опыт (не аналитический)</h2>
+      <p style="color:var(--muted);margin-top:0">Опыт в образовании, медиа и работе с людьми, который помог развить коммуникативные навыки, системное мышление и умение работать с коллективами.</p>
+
+      <div class="early-item">
+        <div class="early-title">Специалист по обучению</div>
+        <div class="early-company">ООО «Учи.ру»</div>
+        <div class="early-meta">Декабрь 2019 — Ноябрь 2021 (1 год 11 мес)</div>
+        <div class="early-desc">Работа с учителями, проведение обучающих мероприятий, развитие регионального бизнеса. Работа в отделе по работе с учителями и управлении регионального развития. Проведение обучающих и корректирующих мероприятий, работа с обратной связью.</div>
+      </div>
+
+      <div class="early-item">
+        <div class="early-title">Менеджер / Администратор</div>
+        <div class="early-company">ООО «Айс»</div>
+        <div class="early-meta">Декабрь 2015 — Июль 2017 (1 год 7 мес)</div>
+        <div class="early-desc">Административная работа, взаимодействие с клиентами, координация текущих процессов.</div>
+      </div>
+
+      <div class="early-item">
+        <div class="early-title">Менеджер / Специалист</div>
+        <div class="early-company">ООО «Китчен»</div>
+        <div class="early-meta">Февраль 2018 — Июль 2019 (1 год 5 мес)</div>
+        <div class="early-desc">Работа с клиентами, координация процессов, поддержка операционной деятельности.</div>
+      </div>
+
+      <div class="early-item" style="border-left-color: var(--muted); margin-top: 24px;">
+        <div class="early-title">Краткосрочные проекты и подработки</div>
+        <div class="early-meta">2006 — 2022 · Суммарно около 3 лет</div>
+        <div class="early-desc">
+          <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6;">
+            <li><b>Тренинги и обучение персонала</b> — организация и проведение тренингов, адаптация новых сотрудников.</li>
+            <li><b>Работа с детьми и организация досуга</b> — вожатый в детских лагерях, проведение мероприятий и смен.</li>
+            <li><b>Медиа и коммуникации</b> — работа в региональных СМИ, подготовка материалов, взаимодействие с аудиторией.</li>
+            <li><b>Административная поддержка</b> — координация процессов, работа с клиентами, поддержка операционной деятельности.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- MANAGEMENT -->
   <section class="panel" id="management">
     <div class="card">
       <h2>Опыт управления</h2>
@@ -314,63 +425,34 @@
         <div class="mgmt-item">
           <div class="title">Управление командой</div>
           <div class="desc">Управление командой координаторов Data Analytics и Data Science, распределение задач, контроль загрузки.</div>
-          <div class="mgmt-tags"><span>Команда</span><span>Планирование</span><span>Загрузка</span></div>
         </div>
         <div class="mgmt-item">
           <div class="title">Планирование и отчётность</div>
           <div class="desc">Анализ и планирование деятельности подразделения поквартально: расчёт рабочего времени, распределение задач, расчёт показателей на еженедельной основе.</div>
-          <div class="mgmt-tags"><span>Поквартально</span><span>KPI</span><span>Автоматизация</span></div>
         </div>
         <div class="mgmt-item">
           <div class="title">Обучение и развитие</div>
           <div class="desc">Проведение обучающих и корректирующих мероприятий для новых и действующих сотрудников, мотивация и пристраивание ИПР.</div>
-          <div class="mgmt-tags"><span>Онбординг</span><span>ИПР</span><span>Наставничество</span></div>
         </div>
         <div class="mgmt-item">
           <div class="title">Контроль показателей</div>
           <div class="desc">Контроль выполнения плановых показателей в реперных точках индивидуально для каждого сотрудника.</div>
-          <div class="mgmt-tags"><span>Контроль</span><span>Реперные точки</span><span>Мотивация</span></div>
         </div>
         <div class="mgmt-item">
           <div class="title">Автоматизация</div>
           <div class="desc">Внедрила инструменты автоматизации работы координаторов (DS, DA), сократила время анализа трека студента за счёт сводной аналитики.</div>
-          <div class="mgmt-tags"><span>Автоматизация</span><span>DS</span><span>DA</span></div>
         </div>
         <div class="mgmt-item">
           <div class="title">Проекты</div>
           <div class="desc">Реализовала личные проекты: «Наставничество» (в т.ч. как автор курса), «Онбординг координаторов», «Сетка координаторов».</div>
-          <div class="mgmt-tags"><span>Наставничество</span><span>Онбординг</span><span>Стратегия</span></div>
+        </div>
+        <div class="mgmt-item">
+          <div class="title">Менторство и вебинары</div>
+          <div class="desc">С августа 2023 — ментор на курсе «Аналитика данных» (блок «Google Sheets») и ведущий вебинаров по темам «Юнит-экономика» и «Когортный анализ».</div>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="panel" id="skills">
-    <div class="card">
-      <h2>Радар компетенций</h2>
-      <div class="radar-wrap"><svg id="radarSvg" viewBox="0 0 400 400"></svg></div>
-    </div>
-    <div class="card">
-      <h2>Heatmap «Компания × Инструмент»</h2>
-      <div class="heatmap-wrap"><table class="heatmap" id="heatmap"></table></div>
-    </div>
-    <div class="card">
-      <h2>Все навыки и инструменты</h2>
-      <input class="search-box" id="skillSearch" placeholder="Поиск навыка или инструмента...">
-      <div class="chips" id="skillsList"></div>
-    </div>
-    <div class="card">
-      <h2>Языки</h2>
-      <div id="langs"></div>
-      <div class="course" style="margin-top:14px; border-top:1px dashed var(--border); border-bottom:none; padding-bottom:0;">
-        <span class="year">2026</span>
-        <span>JLPT N4 (Японский язык) <span class="cert-badge">Подтвержден</span></span>
-        <button class="cert-btn" onclick="openModal('cert-jlpt.jpg')">Смотреть</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="soft">
     <div class="card">
       <h2>Soft Skills</h2>
       <div class="soft-list">
@@ -408,6 +490,33 @@
     </div>
   </section>
 
+  <!-- SKILLS -->
+  <section class="panel" id="skills">
+    <div class="card">
+      <h2>Радар компетенций</h2>
+      <div class="radar-wrap"><svg id="radarSvg" viewBox="0 0 400 400"></svg></div>
+    </div>
+    <div class="card">
+      <h2>Heatmap «Компания × Инструмент»</h2>
+      <div class="heatmap-wrap"><table class="heatmap" id="heatmap"></table></div>
+    </div>
+    <div class="card">
+      <h2>Все навыки и инструменты</h2>
+      <input class="search-box" id="skillSearch" placeholder="Поиск навыка или инструмента...">
+      <div class="chips" id="skillsList"></div>
+    </div>
+    <div class="card">
+      <h2>Языки</h2>
+      <div id="langs"></div>
+      <div class="course" style="margin-top:14px; border-top:1px dashed var(--border); border-bottom:none; padding-bottom:0;">
+        <span class="year">2026</span>
+        <span>JLPT N4 (Японский язык) <span class="cert-badge">Подтвержден</span></span>
+        <button class="cert-btn" onclick="openModal('cert-jlpt.jpg')">Смотреть</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
   <section class="panel" id="education">
     <div class="card">
       <h2>Образование</h2>
@@ -422,106 +531,584 @@
         <div class="job-meta">2014 · Физико-технический факультет, Кинооператорство</div>
       </div>
     </div>
-  </section>
 
-  <section class="panel" id="courses">
     <div class="card">
       <h2>Сертификаты и курсы</h2>
 
       <div class="course">
         <span class="year">2026</span>
-        <span>Data Analyst — karpov.courses (№AC252099) <span class="cert-badge">Сертификат</span></span>
+        <span>Data Analyst — karpov.courses (№AC252099)</span>
         <button class="cert-btn" onclick="openModal('cert-da.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2026</span>
-        <span>Data Driven Decision Making. Data Science — karpov.courses <span class="cert-badge">Сертификат</span></span>
+        <span>Data Driven Decision Making. Data Science — karpov.courses</span>
         <button class="cert-btn" onclick="openModal('cert-ds.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2026</span>
-        <span>Управление проектами по анализу данных — АНО ДПО «Корпоративный университет Сбербанка» <span class="cert-badge">Сертификат</span></span>
+        <span>Управление проектами по анализу данных — АНО ДПО «Корпоративный университет Сбербанка»</span>
         <button class="cert-btn" onclick="openModal('cert-pm.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2026</span>
-        <span>Основы Python — АНО ДПО «Корпоративный университет Сбербанка» <span class="cert-badge">Сертификат</span></span>
+        <span>Основы Python — АНО ДПО «Корпоративный университет Сбербанка»</span>
         <button class="cert-btn" onclick="openModal('cert-python.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2023</span>
-        <span>Business Intelligence Analytics Specialization — SkillFactory <span class="cert-badge">Сертификат</span></span>
+        <span>Business Intelligence Analytics Specialization — SkillFactory</span>
         <button class="cert-btn" onclick="openModal('cert-sf-bi.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2023</span>
-        <span>SQL Training Course — SkillFactory <span class="cert-badge">Сертификат</span></span>
+        <span>SQL Training Course — SkillFactory</span>
         <button class="cert-btn" onclick="openModal('cert-sf-sql.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2023</span>
-        <span>Google Sheets Training Course — SkillFactory <span class="cert-badge">Сертификат</span></span>
+        <span>Google Sheets Training Course — SkillFactory</span>
         <button class="cert-btn" onclick="openModal('cert-sf-sheets.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2023</span>
-        <span>Менеджмент для начинающих руководителей — Школа менеджмента «Академика» <span class="cert-badge">Сертификат</span></span>
+        <span>Менеджмент для начинающих руководителей — Школа менеджмента «Академика»</span>
         <button class="cert-btn" onclick="openModal('cert-academika.jpg')">Смотреть</button>
       </div>
 
       <div class="course">
         <span class="year">2025</span>
-        <span>Основы работы с СУБД Greenplum — АНО ДПО «Корпоративный университет Сбербанка» <span class="cert-badge">Сертификат</span></span>
+        <span>Основы работы с СУБД Greenplum — АНО ДПО «Корпоративный университет Сбербанка»</span>
         <button class="cert-btn" onclick="openModal('cert-gp.jpg')">Смотреть</button>
       </div>
     </div>
   </section>
 
-  <section class="panel" id="early">
+  <!-- PORTFOLIO -->
+  <section class="panel" id="portfolio">
     <div class="card">
-      <h2>Ранний опыт (не аналитический)</h2>
-      <p style="color:var(--muted);margin-top:0">Опыт в образовании, медиа и работе с людьми, который помог развить коммуникативные навыки, системное мышление и умение работать с коллективами.</p>
-      
-      <div class="early-item">
-        <div class="early-title">Специалист по обучению</div>
-        <div class="early-company">ООО «Учи.ру»</div>
-        <div class="early-meta">Декабрь 2019 — Ноябрь 2021 (1 год 11 мес)</div>
-        <div class="early-desc">Работа с учителями, проведение обучающих мероприятий, развитие регионального бизнеса. Работа в отделе по работе с учителями и управлении регионального развития. Проведение обучающих и корректирующих мероприятий, работа с обратной связью.</div>
+      <h2>Портфолио</h2>
+
+      <div class="portfolio-filter" id="portfolioFilter">
+        <button class="active" data-filter="all">Все</button>
+        <button data-filter="Power BI">Power BI</button>
+        <button data-filter="Google Sheets">Google Sheets</button>
+        <button data-filter="SQL">SQL</button>
+        <button data-filter="DAX">DAX</button>
+        <button data-filter="Metabase">Metabase</button>
+        <button data-filter="Витрины данных">Витрины данных</button>
+        <button data-filter="Google Ads">Google Ads</button>
+        <button data-filter="Яндекс.Директ">Яндекс.Директ</button>
+        <button data-filter="Когортный анализ">Когортный анализ</button>
+        <button data-filter="Юнит-экономика">Юнит-экономика</button>
+        <button data-filter="Продуктовая аналитика">Продуктовая аналитика</button>
+        <button data-filter="Визуализация">Визуализация</button>
+        <button data-filter="Учебный проект">Учебный проект</button>
       </div>
 
-      <div class="early-item">
-        <div class="early-title">Менеджер / Администратор</div>
-        <div class="early-company">ООО «Айс»</div>
-        <div class="early-meta">Декабрь 2015 — Июль 2017 (1 год 7 мес)</div>
-        <div class="early-desc">Административная работа, взаимодействие с клиентами, координация текущих процессов.</div>
+      <div id="portfolioList">
+
+        <!-- Кейс 1 -->
+        <div class="portfolio-item" data-tags="Power BI SQL DAX Продуктовая аналитика">
+          <div class="portfolio-head" onclick="togglePortfolio(this)">
+            <div class="portfolio-head-top">
+              <div class="portfolio-title">Дашборд в Power BI: Аналитика контента и SMM-мониторинг</div>
+              <div class="portfolio-date">6 марта 2024</div>
+              <div class="portfolio-chevron">▼</div>
+            </div>
+            <div class="portfolio-tags">
+              <span>Power BI</span>
+              <span>SQL</span>
+              <span>DAX</span>
+              <span>Продуктовая аналитика</span>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-desc">
+              Интерактивный дашборд для мониторинга публикаций, вовлечённости и аудитории в социальных сетях.
+              Включает фильтры по школам, календарю, типам авторов, сообщений, источникам и ключевым словам.
+              Метрики: 15,64 тыс. сообщений, 8281 автор, 1 092 814 517 аудитория, 6 104 334 вовлеченность, 2 лояльность.
+              Визуализированы: динамика публикаций, вовлечённость по дням, пол, возраст, гео, топ источников,
+              курсы, предметные теги, таблица публикаций и текст сообщений.
+            </div>
+            <div class="portfolio-grid">
+              <div class="portfolio-shot" onclick="openModal('dash-pbi-1.jpg')">
+                <img src="dash-pbi-1.jpg" alt="Дашборд Power BI — общие метрики и динамика">
+                <div class="caption">Общие метрики, публикации и вовлечённость</div>
+              </div>
+              <div class="portfolio-shot" onclick="openModal('dash-pbi-2.jpg')">
+                <img src="dash-pbi-2.jpg" alt="Дашборд Power BI — пол, возраст, гео, источники">
+                <div class="caption">Пол, возраст, гео и топ источников</div>
+              </div>
+              <div class="portfolio-shot" onclick="openModal('dash-pbi-3.jpg')">
+                <img src="dash-pbi-3.jpg" alt="Дашборд Power BI — курсы, теги, таблица">
+                <div class="caption">Курсы, предметные теги и таблица публикаций</div>
+              </div>
+              <div class="portfolio-shot" onclick="openModal('dash-pbi-4.jpg')">
+                <img src="dash-pbi-4.jpg" alt="Дашборд Power BI — новости, объявления, текст">
+                <div class="caption">Новости и объявления, таблица, текст сообщений</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кейс 2 -->
+        <div class="portfolio-item" data-tags="Power BI SQL Витрины данных Продуктовая аналитика">
+          <div class="portfolio-head" onclick="togglePortfolio(this)">
+            <div class="portfolio-head-top">
+              <div class="portfolio-title">Дашборд для внешних подрядчиков в Power BI</div>
+              <div class="portfolio-date">15 февраля 2024</div>
+              <div class="portfolio-chevron">▼</div>
+            </div>
+            <div class="portfolio-tags">
+              <span>Power BI</span>
+              <span>SQL</span>
+              <span>Витрины данных</span>
+              <span>Продуктовая аналитика</span>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-desc">
+              <p><strong>Цель:</strong> внешним подрядчикам необходим доступ к результатам работы (метрикам) только по своей зоне ответственности.</p>
+              <p><strong>Сложность:</strong> дашборд должен включать всю необходимую информацию в сокращённом виде, удобном только подрядчику. Нужно было реализовать максимально понятную и простую визуализацию по всем видам метрик в одном пространстве с объяснением по работе с инструментом.</p>
+              <p><strong>Этапы реализации:</strong></p>
+              <ol>
+                <li>Бриф с продакт-менеджером направления по созданию внешнего дашборда в Power BI. Сбор макета MVP дашборда при помощи Miro.</li>
+                <li>Сбор данных, написание запросов на витрины и прямую выгрузку из базы данных.</li>
+                <li>Реализация дашборда в Power BI:
+                  <ul>
+                    <li>написание мер для расчёта;</li>
+                    <li>соединение 8 разрозненных витрин данных в одну систему для возможной единой фильтрации;</li>
+                    <li>настройка визуализации;</li>
+                    <li>подготовка инструкций для подрядчиков по правилам пользования инструментом.</li>
+                  </ul>
+                </li>
+              </ol>
+              <p><strong>Результат:</strong></p>
+              <ul>
+                <li>По типу одного дашборда реализованы четыре.</li>
+                <li>При масштабировании (добавлении новых подрядчиков) возможно добавление и удобное копирование по инструкции в корпоративной базе знаний (Notion).</li>
+              </ul>
+              <p style="color:var(--muted)"><em>Все визуализации реализованы в соответствии с гайдлайном настройки дашбордов в Power BI, принятых в компании.</em></p>
+            </div>
+            <div class="portfolio-grid">
+              <div class="portfolio-shot" onclick="openModal('dash-sub-1.jpg')">
+                <img src="dash-sub-1.jpg" alt="Дашборд для подрядчиков — основные показатели">
+                <div class="caption">Основные показатели обратной связи от студентов</div>
+              </div>
+              <div class="portfolio-shot" onclick="openModal('dash-sub-2.jpg')">
+                <img src="dash-sub-2.jpg" alt="Дашборд для подрядчиков — динамика показателей">
+                <div class="caption">Динамика обратной связи студентов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кейс 3 -->
+        <div class="portfolio-item" data-tags="Google Sheets Когортный анализ Юнит-экономика Визуализация Учебный проект">
+          <div class="portfolio-head" onclick="togglePortfolio(this)">
+            <div class="portfolio-head-top">
+              <div class="portfolio-title">Анализ бизнес-модели — учебный проект</div>
+              <div class="portfolio-date">15 февраля 2024</div>
+              <div class="portfolio-chevron">▼</div>
+            </div>
+            <div class="portfolio-tags">
+              <span>Google Sheets</span>
+              <span>Когортный анализ</span>
+              <span>Юнит-экономика</span>
+              <span>Визуализация</span>
+              <span>Учебный проект</span>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-desc">
+              <p><strong>Цель:</strong> определить маркетинговые и продуктовые показатели бизнеса в данный момент; определить рентабельность масштабирования бизнеса в новых регионах.</p>
+              <p><strong>Задачи:</strong></p>
+              <ul>
+                <li>Вычислить недельную возвращаемость клиентов по недельным когортам (дата отнесения — дата первой покупки).</li>
+                <li>Вычислить показатели юнит-экономики для каждой недельной когорты (дата отнесения — дата первого визита).</li>
+                <li>Визуализация по когортам и выбранным показателям юнит-экономики.</li>
+                <li>Определить ROI, агрегированный за весь срок жизни когорт.</li>
+                <li>Определить, в каких городах компания приносит наибольшую прибыль.</li>
+                <li>Определить три самых эффективных города в метрике ROI.</li>
+                <li>Определить наиболее эффективные источники продвижения.</li>
+                <li>Определить три самых эффективных источника продвижения в метрике ROI.</li>
+              </ul>
+              <p><strong>Дополнительный анализ:</strong> показатели юнит-экономики в разрезе городов; LTV — выручка клиента за жизненный цикл.</p>
+              <p><strong>Датасеты:</strong> <code>user_log</code>, <code>users</code>; справочник и расчёты.</p>
+              <p><strong>Результат:</strong> рекомендованы города для расширения (Екатеринбург, Москва, Санкт-Петербург, Волгоград); выделены лучшие источники трафика по ROI и ROMI; даны выводы по удержанию и окупаемости привлечения.</p>
+              <p style="margin-top:8px">
+                <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRNfX-jiJRTVhgmPr9cVmJi-lsIL8FvSxjV-kwhkvdsWY3dvf5SPG8Ebu89jwPKd83qAFx_U86eRaqw/pubhtml#"
+                   target="_blank" style="color:var(--accent)">Открыть проект в Google Sheets →</a>
+              </p>
+            </div>
+            <div class="portfolio-grid">
+              <div class="portfolio-shot" onclick="openModal('bm-1.jpg')"><img src="bm-1.jpg" alt="bm1"><div class="caption">Постановка задачи и цели анализа</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-2.jpg')"><img src="bm-2.jpg" alt="bm2"><div class="caption">Недельная возвращаемость когорт</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-3.jpg')"><img src="bm-3.jpg" alt="bm3"><div class="caption">Абсолютные показатели по когортам</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-4.jpg')"><img src="bm-4.jpg" alt="bm4"><div class="caption">CR, Frequency, AOV, CPO, CPL</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-5.jpg')"><img src="bm-5.jpg" alt="bm5"><div class="caption">Доход / расход / прибыль на пользователя</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-6.jpg')"><img src="bm-6.jpg" alt="bm6"><div class="caption">Интерактивная визуализация по когортам</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-7.jpg')"><img src="bm-7.jpg" alt="bm7"><div class="caption">Сводные метрики за весь период жизни когорт</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-8.jpg')"><img src="bm-8.jpg" alt="bm8"><div class="caption">Юнит-экономика в разрезе городов</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-9.jpg')"><img src="bm-9.jpg" alt="bm9"><div class="caption">ROI и ROMI по рекламным кампаниям</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-10.jpg')"><img src="bm-10.jpg" alt="bm10"><div class="caption">LTV, CAC, Retention, повторные покупки</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-11.jpg')"><img src="bm-11.jpg" alt="bm11"><div class="caption">Легенда датасетов users и user_log</div></div>
+              <div class="portfolio-shot" onclick="openModal('bm-12.jpg')"><img src="bm-12.jpg" alt="bm12"><div class="caption">Общие выводы и рекомендации</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кейс 4 -->
+        <div class="portfolio-item" data-tags="Power BI Визуализация Учебный проект Google Ads Яндекс.Директ">
+          <div class="portfolio-head" onclick="togglePortfolio(this)">
+            <div class="portfolio-head-top">
+              <div class="portfolio-title">Реклама в Google Ads и Яндекс.Директ — учебный проект</div>
+              <div class="portfolio-date">16 февраля 2024</div>
+              <div class="portfolio-chevron">▼</div>
+            </div>
+            <div class="portfolio-tags">
+              <span>Power BI</span>
+              <span>Визуализация</span>
+              <span>Учебный проект</span>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-desc">
+              <p><strong>Цель:</strong> отобразить в отчёте основные показатели рекламы.</p>
+              <p><strong>Задачи:</strong></p>
+              <ul>
+                <li>показы;</li>
+                <li>клики;</li>
+                <li>CPC;</li>
+                <li>CPA;</li>
+                <li>общая сумма расходов на рекламу;</li>
+                <li>сумма расходов в разрезе каналов;</li>
+                <li>доля по кампаниям в Яндекс.Директе и Google Рекламе;</li>
+                <li>динамика расходов за весь период в разрезе по системам (Яндекс.Директ и Google Реклама).</li>
+              </ul>
+              <p><strong>Результат:</strong> сводный дашборд «Реклама в цифрах»: 4,96 млн сумма, 496 транзакций, 404,47 тыс. CPA, 26,4 ₽ CPC, 2,08% CTR. Сравнение Google Ads (395,27 тыс.) и Яндекс.Директ (4,56 млн), динамика CPC/CTR, распределение стоимости по кампаниям и ключевым словам.</p>
+            </div>
+            <div class="portfolio-grid">
+              <div class="portfolio-shot" onclick="openModal('ads-1.jpg')"><img src="ads-1.jpg" alt="ads1"><div class="caption">Google Ads: общие показатели и кампании</div></div>
+              <div class="portfolio-shot" onclick="openModal('ads-2.jpg')"><img src="ads-2.jpg" alt="ads2"><div class="caption">Google Ads: декабрь 2018</div></div>
+              <div class="portfolio-shot" onclick="openModal('ads-3.jpg')"><img src="ads-3.jpg" alt="ads3"><div class="caption">Яндекс.Директ: декабрь 2018</div></div>
+              <div class="portfolio-shot" onclick="openModal('ads-4.jpg')"><img src="ads-4.jpg" alt="ads4"><div class="caption">Сводка «Реклама в цифрах»</div></div>
+              <div class="portfolio-shot" onclick="openModal('ads-5.jpg')"><img src="ads-5.jpg" alt="ads5"><div class="caption">Яндекс.Директ: 2017–2018</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кейс 5 -->
+        <div class="portfolio-item" data-tags="Power BI Визуализация Учебный проект">
+          <div class="portfolio-head" onclick="togglePortfolio(this)">
+            <div class="portfolio-head-top">
+              <div class="portfolio-title">Финансовая аналитика — учебный проект</div>
+              <div class="portfolio-date">16 февраля 2024</div>
+              <div class="portfolio-chevron">▼</div>
+            </div>
+            <div class="portfolio-tags">
+              <span>Power BI</span>
+              <span>Визуализация</span>
+              <span>Учебный проект</span>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-desc">
+              <p><strong>Цель:</strong> составить финансовый отчёт о денежном обороте за два года (2017–2018 гг.). В отчёте необходимо дать краткие пояснения и комментарий о текущей ситуации.</p>
+              <p><strong>Задачи:</strong></p>
+              <ul>
+                <li>Показать в отчёте движение денежных средств.</li>
+                <li>Объединить факторы доходов и убытков в группы: валовая прибыль; операционные расходы; прочие доходы; налогообложение.</li>
+                <li>Сделать горизонтальный анализ в агрегированной таблице: рассчитать абсолютные значения; рассчитать относительные значения.</li>
+                <li>Свести данные за 2017–2018 гг. Данные по году должны быть в столбце, финансовые факторы — в строках.</li>
+                <li>Добавить возможность смотреть данные по каждому месяцу.</li>
+                <li>Написать сопроводительное письмо, в котором кратко охарактеризовать логику отчёта, зачем он нужен, описать его функциональность и показать пример работы с ним.</li>
+              </ul>
+              <p><strong>Результат:</strong> сводный финансовый отчёт с агрегированной таблицей по годам, каскадными диаграммами движения средств, детализацией по месяцам (пример — июль 2017/2018) и общими выводами: прибыль в 2018 году снизилась на 4 401 769 ₽ (−13,73%), валовая прибыль — на 8,99%, операционные расходы выросли на 2,79%; в июле 2018 прибыль снизилась на 1 647 743 ₽ (−89,37%).</p>
+            </div>
+            <div class="portfolio-grid">
+              <div class="portfolio-shot" onclick="openModal('fin-1.jpg')"><img src="fin-1.jpg" alt="fin1"><div class="caption">Цель и задачи</div></div>
+              <div class="portfolio-shot" onclick="openModal('fin-2.jpg')"><img src="fin-2.jpg" alt="fin2"><div class="caption">Финансовые показатели 2017–2018 и каскадные диаграммы</div></div>
+              <div class="portfolio-shot" onclick="openModal('fin-3.jpg')"><img src="fin-3.jpg" alt="fin3"><div class="caption">Детализация по месяцам и прибыль за период</div></div>
+              <div class="portfolio-shot" onclick="openModal('fin-4.jpg')"><img src="fin-4.jpg" alt="fin4"><div class="caption">Сравнение июля 2017 и 2018</div></div>
+              <div class="portfolio-shot" onclick="openModal('fin-5.jpg')"><img src="fin-5.jpg" alt="fin5"><div class="caption">Общие выводы</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кейс 6 -->
+        <div class="portfolio-item" data-tags="Google Sheets SQL Metabase Учебный проект Визуализация">
+          <div class="portfolio-head" onclick="togglePortfolio(this)">
+            <div class="portfolio-head-top">
+              <div class="portfolio-title">Решение бизнес-задач — учебный проект (Pens and Pencils)</div>
+              <div class="portfolio-date">15 февраля 2024</div>
+              <div class="portfolio-chevron">▼</div>
+            </div>
+            <div class="portfolio-tags">
+              <span>Google Sheets</span>
+              <span>SQL</span>
+              <span>Metabase</span>
+              <span>Учебный проект</span>
+              <span>Визуализация</span>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-desc">
+              <p><strong>Цель:</strong> проанализировать работу компании *Pens and Pencils* с точки зрения её эффективности и дать рекомендации по масштабированию бизнеса — а именно, в каком штате лучше открыть офлайн-магазин.</p>
+              <p><strong>Задачи:</strong></p>
+              <ul>
+                <li>Оценить динамику продаж и распределение выручки по товарам.</li>
+                <li>Составить портрет клиента: выяснить, какие клиенты приносят больше всего выручки.</li>
+                <li>Проконтролировать логистику компании: все ли заказы доставляются в срок и в каком штате лучше открыть офлайн-магазин.</li>
+              </ul>
+
+              <p><strong>Задача 1. Динамика продаж и распределение выручки</strong></p>
+              <details class="sql-details">
+                <summary>SQL: выручка по месяцам</summary>
+                <pre><code>SELECT date_trunc('month', order_date)::date date_month,
+       ROUND(Sum(quantity * price*(1-discount))) revenue
+FROM sql.store_carts sc
+JOIN sql.store_products sp ON sc.product_id=sp.product_id
+JOIN sql.store_delivery sd ON sc.order_id=sd.order_id
+GROUP BY 1
+ORDER BY 1</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: выручка по категориям и подкатегориям</summary>
+                <pre><code>SELECT sp.category,
+       sp.subcategory,
+       round(sum(sc.quantity * sp.price*(1-sc.discount))) revenue
+FROM sql.store_products sp
+JOIN sql.store_carts sc ON sp.product_id=sc.product_id
+GROUP BY 1, 2
+ORDER BY 3 DESC</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: топ-25 товаров по выручке</summary>
+                <pre><code>WITH total_revenue AS
+  (SELECT round(sum(quantity * price * (1-discount)), 2) Sum_total_revenue
+   FROM sql.store_carts sc
+   JOIN sql.store_products sp ON sc.product_id=sp.product_id)
+
+SELECT sp.product_nm,
+       round(sum(sc.quantity * sp.price*(1-sc.discount)), 2) revenue,
+       sum(sc.quantity),
+       round((sum(sc.quantity * sp.price*(1-sc.discount))/
+                (SELECT Sum_total_revenue
+                 FROM total_revenue)*100),2) percent_from_total
+FROM sql.store_products sp
+JOIN sql.store_carts sc ON sp.product_id=sc.product_id
+GROUP BY 1
+ORDER BY 2 DESC
+LIMIT 25</code></pre>
+              </details>
+              <p class="bp-conclusion"><strong>Выводы:</strong> выручка растёт относительно 2017 года; заметна сезонность — просадка в январе, пик с сентября по декабрь. Самая продаваемая категория — офисная техника, самые выгодные подкатегории — стулья и телефоны.</p>
+
+              <p><strong>Задача 2. Портрет клиента</strong></p>
+              <details class="sql-details">
+                <summary>SQL: количество клиентов и выручка по категориям</summary>
+                <pre><code>SELECT scust.category,
+       count(DISTINCT scust.cust_id),
+       round(sum(sc.quantity * sp.price * (1-sc.discount))) revenue
+FROM sql.store_customers scust
+JOIN sql.store_delivery sd ON scust.cust_id=sd.cust_id
+JOIN sql.store_carts sc ON sd.order_id=sc.order_id
+JOIN sql.store_products sp ON sc.product_id=sp.product_id
+GROUP BY 1
+ORDER BY 3 DESC</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: новые B2B-клиенты по месяцам</summary>
+                <pre><code>WITH month_first_order AS
+  (SELECT scust.cust_id,
+          min(date_trunc('month', sd.order_date))::date first_date
+   FROM sql.store_customers scust
+   FULL OUTER JOIN sql.store_delivery sd ON scust.cust_id=sd.cust_id
+   WHERE category = 'Corporate'
+   GROUP BY 1)
+SELECT first_date,
+       COUNT(DISTINCT cust_id)
+FROM month_first_order
+GROUP BY 1</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: среднее/макс/мин число товаров в B2B-заказе</summary>
+                <pre><code>WITH quantity_unique_product_b2b AS
+  (SELECT scust.cust_id,
+          sd.order_id,
+          count(DISTINCT sc.product_id) quantity_unique
+   FROM sql.store_customers scust
+   JOIN sql.store_delivery sd ON scust.cust_id=sd.cust_id
+   JOIN sql.store_carts sc ON sd.order_id=sc.order_id
+   JOIN sql.store_products sp ON sc.product_id=sp.product_id
+   WHERE scust.category = 'Corporate'
+   GROUP BY 1, 2)
+SELECT avg(quantity_unique),
+       max(quantity_unique),
+       min(quantity_unique)
+FROM quantity_unique_product_b2b</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: средняя/макс/мин сумма B2B-заказа</summary>
+                <pre><code>with sum_revenue as
+(select scust.cust_id,
+        sd.order_id,
+        sum(sc.quantity * sp.price * (1-sc.discount)) revenue
+ from sql.store_customers scust
+ JOIN sql.store_delivery sd ON scust.cust_id=sd.cust_id
+ JOIN sql.store_carts sc ON sd.order_id=sc.order_id
+ JOIN sql.store_products sp ON sc.product_id=sp.product_id
+ WHERE scust.category = 'Corporate'
+ Group by 1,2 )
+Select avg(revenue),
+       max(revenue),
+       min(revenue)
+from sum_revenue</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: среднее число офисов у B2B-клиента</summary>
+                <pre><code>WITH various_offices AS
+  (SELECT scust.cust_id,
+          count(DISTINCT sd.zip_code) quantity_offices
+   FROM sql.store_customers scust
+   JOIN sql.store_delivery sd ON scust.cust_id=sd.cust_id
+   WHERE scust.category = 'Corporate'
+   GROUP BY 1)
+SELECT round(avg(quantity_offices)),
+       max(quantity_offices),
+       min(quantity_offices)
+FROM various_offices</code></pre>
+              </details>
+              <p class="bp-conclusion"><strong>Выводы:</strong> корпоративные клиенты приносят 81% выручки и составляют 81,3% клиентов. Средний заказ B2B — 10 780,75 у.е. из 14 товаров; в среднем у клиента 6 офисов. С января 2018 года приток новых B2B-клиентов резко сократился — рекомендовано усилить привлечение.</p>
+
+              <p><strong>Задача 3. Логистика и выбор штата</strong></p>
+              <details class="sql-details">
+                <summary>SQL: % успешных доставок по типам</summary>
+                <pre><code>WITH late_orders_status AS
+  (SELECT order_id,
+          ship_mode,
+          ship_date-order_date,
+          CASE
+              WHEN ((ship_mode='Standard Class' AND ship_date-order_date>6)
+                 OR (ship_mode='Second Class'   AND ship_date-order_date>4)
+                 OR (ship_mode='First Class'    AND ship_date-order_date>3)
+                 OR (ship_mode='Same Day'       AND ship_date-order_date>0))
+              THEN 'late'
+              ELSE 'standart'
+          END AS late_orders
+   FROM sql.store_delivery
+   ORDER BY 4)
+
+SELECT sd.ship_mode,
+       count(DISTINCT sd.order_id) orders_cnt,
+       count(DISTINCT sd.order_id) filter (
+           WHERE los.late_orders='late') late_orders_cnt,
+       round((count(DISTINCT sd.order_id)-count(DISTINCT sd.order_id) filter (
+                WHERE los.late_orders='late'))::decimal/
+                (count(DISTINCT sd.order_id)::decimal/100), 2) "% success"
+FROM sql.store_delivery sd
+JOIN late_orders_status los ON sd.order_id=los.order_id
+GROUP BY 1
+ORDER BY 4</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: опоздания Second Class по кварталам</summary>
+                <pre><code>WITH late_orders_status AS
+  (SELECT order_id,
+          ship_mode,
+          ship_date-order_date,
+          CASE
+              WHEN ((ship_mode='Standard Class' AND ship_date-order_date>6)
+                 OR (ship_mode='Second Class'   AND ship_date-order_date>4)
+                 OR (ship_mode='First Class'    AND ship_date-order_date>3)
+                 OR (ship_mode='Same Day'       AND ship_date-order_date>0))
+              THEN 'late'
+              ELSE 'standart'
+          END AS late_orders
+   FROM sql.store_delivery
+   ORDER BY 4)
+
+SELECT sd.ship_mode,
+       date_trunc('QUARTER', sd.ship_date),
+       round((count(DISTINCT sd.order_id) filter (
+                WHERE los.late_orders='late'))::decimal/
+                (count(DISTINCT sd.order_id))::decimal*100, 2) "% late"
+FROM sql.store_delivery sd
+JOIN late_orders_status los ON sd.order_id=los.order_id
+WHERE sd.ship_mode='Second Class'
+GROUP BY 1, 2
+ORDER BY 3 DESC</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: доставки по штатам</summary>
+                <pre><code>SELECT state,
+       count(DISTINCT order_id)
+FROM sql.store_delivery
+GROUP BY 1
+ORDER BY 2 DESC</code></pre>
+              </details>
+              <details class="sql-details">
+                <summary>SQL: доставки по городам</summary>
+                <pre><code>SELECT city,
+       count(DISTINCT order_id)
+FROM sql.store_delivery
+GROUP BY 1
+ORDER BY 2 DESC</code></pre>
+              </details>
+              <p class="bp-conclusion"><strong>Выводы:</strong> меньше всего успешных доставок у Second Class; опоздания растут в пиковые сезоны. Лидеры по заказам — Калифорния и Нью-Йорк. Если цель открытия офлайн-магазина — сократить опоздания, выбрать Нью-Йорк; если увеличить продажи — Калифорнию.</p>
+            </div>
+
+            <div class="portfolio-grid">
+              <div class="portfolio-shot" onclick="openModal('bp-1.jpg')"><img src="bp-1.jpg" alt="bp1"><div class="caption">Динамика выручки 2017–2020</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-2.jpg')"><img src="bp-2.jpg" alt="bp2"><div class="caption">Распределение выручки по подкатегориям</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-3.jpg')"><img src="bp-3.jpg" alt="bp3"><div class="caption">Топ-25 товаров по выручке</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-4.jpg')"><img src="bp-4.jpg" alt="bp4"><div class="caption">Выручка по типам клиентов (81% Corporate)</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-5.jpg')"><img src="bp-5.jpg" alt="bp5"><div class="caption">Количество клиентов (81,3% B2B)</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-6.jpg')"><img src="bp-6.jpg" alt="bp6"><div class="caption">Динамика новых B2B-клиентов</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-7.jpg')"><img src="bp-7.jpg" alt="bp7"><div class="caption">Среднее/макс/мин товаров в B2B-заказе</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-8.jpg')"><img src="bp-8.jpg" alt="bp8"><div class="caption">Средняя/макс/мин сумма B2B-заказа</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-9.jpg')"><img src="bp-9.jpg" alt="bp9"><div class="caption">Среднее число офисов у B2B-клиента</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-10.jpg')"><img src="bp-10.jpg" alt="bp10"><div class="caption">% успешных доставок по типам</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-11.jpg')"><img src="bp-11.jpg" alt="bp11"><div class="caption">Опоздания Second Class по кварталам</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-12.jpg')"><img src="bp-12.jpg" alt="bp12"><div class="caption">Опоздания по годам</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-13.jpg')"><img src="bp-13.jpg" alt="bp13"><div class="caption">Количество заказов по штатам</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-14.jpg')"><img src="bp-14.jpg" alt="bp14"><div class="caption">Карта США — опоздавшие доставки</div></div>
+              <div class="portfolio-shot" onclick="openModal('bp-15.jpg')"><img src="bp-15.jpg" alt="bp15"><div class="caption">Карта США — продажи по штатам</div></div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="early-item">
-        <div class="early-title">Менеджер / Специалист</div>
-        <div class="early-company">ООО «Китчен»</div>
-        <div class="early-meta">Февраль 2018 — Июль 2019 (1 год 5 мес)</div>
-        <div class="early-desc">Работа с клиентами, координация процессов, поддержка операционной деятельности.</div>
-      </div>
-
-      <div class="early-item" style="border-left-color: var(--muted); margin-top: 24px;">
-        <div class="early-title">Краткосрочные проекты и подработки</div>
-        <div class="early-meta">2006 — 2022 · Суммарно около 3 лет</div>
-        <div class="early-desc">
-          <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6;">
-            <li><b>Тренинги и обучение персонала</b> — организация и проведение тренингов, адаптация новых сотрудников.</li>
-            <li><b>Работа с детьми и организация досуга</b> — вожатый в детских лагерях, проведение мероприятий и смен.</li>
-            <li><b>Медиа и коммуникации</b> — работа в региональных СМИ, подготовка материалов, взаимодействие с аудиторией.</li>
-            <li><b>Административная поддержка</b> — координация процессов, работа с клиентами, поддержка операционной деятельности.</li>
-          </ul>
+      <!-- Другие задачи и проекты -->
+      <h2 style="margin-top:28px">Другие задачи и реализованные проекты</h2>
+      <div class="other-grid">
+        <div class="other-item">
+          <div class="title">Анализ выборки опроса от PR-отдела (Google Sheets)</div>
+          <div class="desc">PR-отдел провёл опрос большого количества респондентов. Важно было понять, репрезентативна ли выборка. Опрос разбит на группы, найдены расхождения в рейтингах ответов, настроена визуализация в Google Sheets, даны выводы.</div>
+        </div>
+        <div class="other-item">
+          <div class="title">Анализ и визуализация очередей кадровых задач (Power BI)</div>
+          <div class="desc">Дашборд для сотрудников кадровой службы по данным из Яндекс.Трекера. Отображение SLA задач (просроченные, закрытые, в рамках SLA) с переходом по ссылкам в Трекер. Настроены и визуализированы основные KPI.</div>
+        </div>
+        <div class="other-item">
+          <div class="title">Оптимизация дашбордов продукта в Metabase</div>
+          <div class="desc">Задача: увеличить скорость загрузки 4 аналогичных дашбордов с разными данными. Реализованы витрины данных, изменён подход к фильтрации, добавлены дополнительные функции и данные.</div>
+        </div>
+        <div class="other-item">
+          <div class="title">Сбор данных по тесту внутри отдела продаж (Google Sheets)</div>
+          <div class="desc">Настроен автоматический тест распределения в отделе продаж. Выгрузка данных из AmoCRM и логов карточек, продумана логика и возможные последовательности действий менеджеров, учтены все исходы. Выгружено в Google Sheets, даны выводы общими цифрами.</div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -666,6 +1253,7 @@ const languages = [
   {name:"Немецкий", level:"A1", pct:20, rank:1}
 ];
 
+/* GANTT */
 const ganttContainer = document.getElementById('ganttContainer');
 const jobBox = document.getElementById('jobBox');
 let activeJob = 0;
@@ -682,11 +1270,7 @@ function renderGantt(){
     row.className = 'row-label';
     row.textContent = j.company;
     row.style.cursor = 'pointer';
-    row.addEventListener('click', () => {
-      activeJob = i;
-      renderGantt();
-      renderJob(i);
-    });
+    row.addEventListener('click', () => { activeJob = i; renderGantt(); renderJob(i); });
     labels.appendChild(row);
   });
 
@@ -697,7 +1281,6 @@ function renderGantt(){
   const padL = 20, padR = 20, padT = 20, padB = 40;
   const chartW = W - padL - padR;
   const chartH = H - padT - padB;
-
   const minYear = 2022, maxYear = 2027;
   const x = y => padL + (y - minYear) / (maxYear - minYear) * chartW;
   const rowH = chartH / jobs.length;
@@ -716,12 +1299,8 @@ function renderGantt(){
     const w = Math.max(x2 - x1, 60);
     const color = ['#8a6d3b','#7a8a6f','#b89a5e','#5c4a36','#c9a86a'][i % 5];
     const cls = i === activeJob ? 'bar active' : 'bar';
-
-    svg += `
-      <rect class="${cls}" data-idx="${i}" x="${x1}" y="${yTop}" width="${w}" height="${bh}"
-            rx="6" fill="${color}" opacity="0.9"/>
-      <text class="bar-label" x="${x1 + 6}" y="${yTop + bh/2 + 4}">${j.durationText}</text>
-    `;
+    svg += `<rect class="${cls}" data-idx="${i}" x="${x1}" y="${yTop}" width="${w}" height="${bh}" rx="6" fill="${color}" opacity="0.9"/>
+            <text class="bar-label" x="${x1 + 6}" y="${yTop + bh/2 + 4}">${j.durationText}</text>`;
   });
 
   const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -737,11 +1316,7 @@ function renderGantt(){
   ganttContainer.appendChild(layout);
 
   svgEl.querySelectorAll('.bar').forEach(bar => {
-    bar.addEventListener('click', () => {
-      activeJob = Number(bar.dataset.idx);
-      renderGantt();
-      renderJob(activeJob);
-    });
+    bar.addEventListener('click', () => { activeJob = Number(bar.dataset.idx); renderGantt(); renderJob(activeJob); });
   });
 }
 
@@ -753,18 +1328,13 @@ function renderJob(idx){
     <div class="job-meta">${j.period} · ${j.durationText} · ${j.meta}</div>
     <ul>${j.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
   `;
-  if (j.achievements) {
-    html += `<p style="margin-top:10px"><strong>Достижения:</strong> ${j.achievements}</p>`;
-  }
-  if (j.leaveReason) {
-    html += `<div class="leave-reason"><strong>Причина ухода:</strong> ${j.leaveReason}</div>`;
-  }
+  if (j.achievements) html += `<p style="margin-top:10px"><strong>Достижения:</strong> ${j.achievements}</p>`;
+  if (j.leaveReason) html += `<div class="leave-reason"><strong>Причина ухода:</strong> ${j.leaveReason}</div>`;
   jobBox.innerHTML = html;
 }
+renderGantt(); renderJob(0);
 
-renderGantt();
-renderJob(0);
-
+/* HEATMAP */
 const heatmap = document.getElementById('heatmap');
 const heatCompanies = ["Сбер","Level.travel","CloudPayments","SkillFactory"];
 const heatTools = ["SQL","Python","PySpark","Greenplum","Tableau","Power BI","Metabase","Redash","MS Excel","Jira","Confluence","ETL"];
@@ -783,7 +1353,6 @@ function renderHeatmap(){
   let html = '<thead><tr><th class="row-head">Компания</th>';
   heatTools.forEach(t => { html += `<th class="rot">${t}</th>`; });
   html += '</tr></thead><tbody>';
-
   heatCompanies.forEach(c => {
     html += `<tr><th class="row-head">${c}</th>`;
     heatTools.forEach(t => {
@@ -799,11 +1368,11 @@ function renderHeatmap(){
 }
 renderHeatmap();
 
+/* RADAR */
 const radarSvg = document.getElementById('radarSvg');
 function renderRadar(){
   const cx = 200, cy = 200, R = 140;
   const cats = ["SQL","Python","Big Data","ETL","BI","Статистика"];
-
   const weights = cats.map(cat => {
     if (cat === "SQL") return 1.0;
     if (cat === "Статистика") return 0.55;
@@ -812,7 +1381,6 @@ function renderRadar(){
     const avg = arr.reduce((a,s) => a + s.months, 0) / arr.length;
     return Math.min(1, avg / 48);
   });
-
   const n = cats.length;
   const angle = i => -Math.PI/2 + i * 2 * Math.PI / n;
   const pt = (i, r) => [cx + Math.cos(angle(i)) * r, cy + Math.sin(angle(i)) * r];
@@ -822,49 +1390,39 @@ function renderRadar(){
     const pts = cats.map((_,i) => pt(i, R*k).join(',')).join(' ');
     svg += `<polygon class="radar-grid" points="${pts}"/>`;
   });
-
   cats.forEach((_,i) => {
     const [x,y] = pt(i, R);
     svg += `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
   });
-
   const dataPts = cats.map((_,i) => pt(i, R * weights[i]).join(',')).join(' ');
   svg += `<polygon class="radar-poly" points="${dataPts}"/>`;
-
   cats.forEach((_,i) => {
     const [x,y] = pt(i, R * weights[i]);
     svg += `<circle class="radar-dot" cx="${x}" cy="${y}" r="4"/>`;
   });
-
   cats.forEach((cat,i) => {
     const [x,y] = pt(i, R + 22);
     svg += `<text class="radar-label" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${cat}</text>`;
   });
-
   radarSvg.innerHTML = svg;
 }
 renderRadar();
 
+/* CHIPS */
 const skillsList = document.getElementById('skillsList');
 function renderSkills(){
   skillsList.innerHTML = '';
   skills.forEach(sk => {
     const wrap = document.createElement('div');
     wrap.className = 'chip-wrap';
-
     const chip = document.createElement('span');
     chip.className = 'chip';
     chip.textContent = sk.name;
-
     const tip = document.createElement('div');
     tip.className = 'chip-tip';
-    tip.innerHTML = `
-      <div><b>Срок использования:</b> ${sk.duration}</div>
-      <div style="margin-top:4px"><b>Компании:</b> ${sk.companies.join(', ')}</div>
-    `;
-
-    wrap.appendChild(chip);
-    wrap.appendChild(tip);
+    tip.innerHTML = `<div><b>Срок использования:</b> ${sk.duration}</div>
+      <div style="margin-top:4px"><b>Компании:</b> ${sk.companies.join(', ')}</div>`;
+    wrap.appendChild(chip); wrap.appendChild(tip);
     skillsList.appendChild(wrap);
   });
 }
@@ -879,6 +1437,7 @@ search.addEventListener('input', () => {
   });
 });
 
+/* LANGS */
 const langsEl = document.getElementById('langs');
 const sortedLangs = [...languages].sort((a,b) => b.rank - a.rank);
 langsEl.innerHTML = sortedLangs.map(l => `
@@ -889,6 +1448,7 @@ langsEl.innerHTML = sortedLangs.map(l => `
   </div>
 `).join('');
 
+/* COUNTERS */
 function animateCounters(){
   document.querySelectorAll('.stat .num').forEach(el => {
     const target = Number(el.dataset.count);
@@ -904,6 +1464,7 @@ function animateCounters(){
 }
 animateCounters();
 
+/* TABS */
 document.querySelectorAll('nav.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
@@ -913,6 +1474,7 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
   });
 });
 
+/* THEME */
 const themeBtn = document.getElementById('themeToggle');
 themeBtn.addEventListener('click', () => {
   const html = document.documentElement;
@@ -921,19 +1483,38 @@ themeBtn.addEventListener('click', () => {
   themeBtn.textContent = dark ? 'Тёмная тема' : 'Светлая тема';
 });
 
+/* MODAL */
 function openModal(imageSrc) {
   const modal = document.getElementById('certModal');
   const img = document.getElementById('certImage');
   img.src = imageSrc;
   modal.classList.add('show');
 }
-
 function closeModal(e) {
   if (e.target.classList.contains('modal') || e.target.classList.contains('close-modal')) {
     document.getElementById('certModal').classList.remove('show');
     document.getElementById('certImage').src = '';
   }
 }
+
+/* PORTFOLIO ACCORDION + FILTER */
+function togglePortfolio(headEl){
+  const item = headEl.closest('.portfolio-item');
+  item.classList.toggle('open');
+}
+
+document.querySelectorAll('#portfolioFilter button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#portfolioFilter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('#portfolioList .portfolio-item').forEach(item => {
+      const tags = (item.dataset.tags || '').split(' ').map(t => t.trim());
+      const show = filter === 'all' || tags.includes(filter);
+      item.style.display = show ? '' : 'none';
+    });
+  });
+});
 </script>
 </body>
-</html>
+  </html>
