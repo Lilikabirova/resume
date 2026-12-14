@@ -20,13 +20,13 @@
     --sage:#7a8a6f; --sage-soft:#e3e8dd;
   }
   [data-theme="dark"]{
-    --bg:#1c1712; --card:#26201a; --text:#f0e6d8; --muted:#a89883;
-    --accent:#c9a86a; --accent-soft:#3a3026; --border:#3d3327;
-    --chip:#332b21; --shadow:0 6px 24px rgba(0,0,0,.45);
-    --track:#3d3327; --tooltip:#f0e6d8; --tooltip-text:#1c1712;
-    --grid:#3d3327; --heat-empty:#2e261d; --heat-low:#4a3d2b;
-    --heat-mid:#7a6340; --heat-high:#c9a86a;
-    --sage:#9aac8d; --sage-soft:#2e3628;
+    --bg:#27211b; --card:#342c24; --text:#f3eadc; --muted:#bfb09d;
+    --accent:#d4b378; --accent-soft:#4a3f31; --border:#4c4135;
+    --chip:#42382d; --shadow:0 6px 24px rgba(0,0,0,.45);
+    --track:#4c4135; --tooltip:#f3eadc; --tooltip-text:#27211b;
+    --grid:#4c4135; --heat-empty:#3b3229; --heat-low:#584a36;
+    --heat-mid:#8b704a; --heat-high:#d4b378;
+    --sage:#a9bba0; --sage-soft:#3a4334;
   }
   *{box-sizing:border-box}
   body{
@@ -91,7 +91,7 @@
   .gantt .bar{cursor:pointer;transition:.2s}
   .gantt .bar:hover{opacity:.85}
   .gantt .bar.active{stroke:#2b211b;stroke-width:2}
-  [data-theme="dark"] .gantt .bar.active{stroke:#f0e6d8}
+  [data-theme="dark"] .gantt .bar.active{stroke:#f3eadc}
   .gantt text{fill:var(--text);font-size:12px}
   .gantt .axis{stroke:var(--grid);stroke-width:1}
   .gantt .axis-label{fill:var(--muted);font-size:11px}
@@ -129,7 +129,7 @@
   .radar-grid{fill:none;stroke:var(--grid);stroke-width:1}
   .radar-axis{stroke:var(--grid);stroke-width:1}
   .radar-poly{fill:rgba(138,109,59,.25);stroke:var(--accent);stroke-width:2}
-  [data-theme="dark"] .radar-poly{fill:rgba(201,168,106,.25)}
+  [data-theme="dark"] .radar-poly{fill:rgba(212,179,120,.25)}
   .radar-label{fill:var(--text);font-size:12px;font-weight:600}
   .radar-dot{fill:var(--accent)}
 
@@ -148,6 +148,7 @@
   .chip-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--tooltip)}
   .chip-wrap:hover .chip-tip{opacity:1;visibility:visible;bottom:calc(100% + 14px)}
   .chip-tip b{color:var(--accent)}
+  [data-theme="dark"] .chip-tip b{color:#d4b378}
 
   .search-box{width:100%;padding:11px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px;margin-bottom:14px}
   .search-box:focus{outline:2px solid var(--accent)}
@@ -220,7 +221,6 @@
   .portfolio-shot img{width:100%;height:170px;object-fit:cover;display:block}
   .portfolio-shot .caption{font-size:12px;color:var(--muted);padding:8px 10px;text-align:center}
 
-  /* Картинка внутри текста задачи */
   .inline-shot{
     margin: 10px 0 14px; max-width: 560px;
     background: var(--chip); border: 1px solid var(--border);
@@ -231,7 +231,6 @@
   .inline-shot img{ width: 100%; display: block; }
   .inline-shot .caption{ font-size: 12px; color: var(--muted); padding: 6px 10px; text-align: center; }
 
-  /* SQL-блок */
   .sql-details{margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--chip);overflow:hidden}
   .sql-details summary{cursor:pointer;padding:10px 14px;font-size:13px;font-weight:600;color:var(--accent);user-select:none;list-style:none;display:flex;align-items:center;gap:8px}
   .sql-details summary::-webkit-details-marker{display:none}
@@ -240,7 +239,6 @@
   .sql-details pre{margin:0;padding:12px 14px;background:var(--card);border-top:1px solid var(--border);overflow-x:auto;font-family:'Consolas','Courier New',monospace;font-size:12px;line-height:1.55;color:var(--text);white-space:pre;tab-size:2}
   .bp-conclusion{font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0;background:var(--chip);border-radius:6px}
 
-  /* Другие проекты */
   .other-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
   .other-item{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:14px}
   .other-item .title{font-weight:700;color:var(--accent);font-size:14px;margin-bottom:6px}
@@ -249,7 +247,7 @@
   .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(20,15,10,.85);align-items:center;justify-content:center;padding:20px}
   .modal.show{display:flex}
   .modal-content{max-width:90%;max-height:90%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-  .close-modal{position:absolute;top:20px;right:30px;color:#f0e6d8;font-size:40px;cursor:pointer;font-weight:bold;line-height:1}
+  .close-modal{position:absolute;top:20px;right:30px;color:#f3eadc;font-size:40px;cursor:pointer;font-weight:bold;line-height:1}
 
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
@@ -362,11 +360,6 @@
           <div class="tools">Tableau, Power BI, Metabase, Redash, Git</div>
         </div>
       </div>
-    </div>
-    <div class="card">
-      <h2>Портфолио</h2>
-      <p style="margin-bottom:0"><a href="https://bronzed-anteater-98c.notion.site/Kabirova-Liliia-f4c9a1ee4d9346ee9abc02f5ae182d24?pvs=4"
-            target="_blank" style="color:var(--accent)">Открыть портфолио в Notion →</a></p>
     </div>
   </section>
 
@@ -614,7 +607,6 @@
     <div class="card">
       <h2>Портфолио</h2>
 
-      <!-- Дисклеймер -->
       <div class="portfolio-disclaimer">
         <strong>Важно:</strong> большинство проектов, выполненных в рабочем процессе, защищены NDA и не могут быть опубликованы.
         Поэтому в портфолио представлены преимущественно учебные проекты — они демонстрируют методологию работы с данными,
@@ -641,7 +633,7 @@
 
       <div id="portfolioList">
 
-        <!-- Кейс 1: 3 картинки -->
+        <!-- Кейс 1 -->
         <div class="portfolio-item" data-tags="Power BI SQL DAX Продуктовая аналитика Визуализация">
           <div class="portfolio-head" onclick="togglePortfolio(this)">
             <div class="portfolio-head-top">
@@ -866,7 +858,7 @@
           </div>
         </div>
 
-        <!-- Кейс 6: картинки внутри текста -->
+        <!-- Кейс 6 -->
         <div class="portfolio-item" data-tags="Google Sheets SQL Metabase Учебный проект Визуализация">
           <div class="portfolio-head" onclick="togglePortfolio(this)">
             <div class="portfolio-head-top">
@@ -892,7 +884,6 @@
                 <li>Проконтролировать логистику компании: все ли заказы доставляются в срок и в каком штате лучше открыть офлайн-магазин.</li>
               </ul>
 
-              <!-- Задача 1 -->
               <p><strong>Задача 1. Динамика продаж и распределение выручки</strong></p>
               <details class="sql-details">
                 <summary>SQL: выручка по месяцам</summary>
@@ -950,7 +941,6 @@ LIMIT 25</code></pre>
 
               <p class="bp-conclusion"><strong>Выводы:</strong> выручка растёт относительно 2017 года; заметна сезонность — просадка в январе, пик с сентября по декабрь. Самая продаваемая категория — офисная техника, самые выгодные подкатегории — стулья и телефоны.</p>
 
-              <!-- Задача 2 -->
               <p><strong>Задача 2. Портрет клиента</strong></p>
               <details class="sql-details">
                 <summary>SQL: количество клиентов и выручка по категориям</summary>
@@ -1057,7 +1047,6 @@ FROM various_offices</code></pre>
 
               <p class="bp-conclusion"><strong>Выводы:</strong> корпоративные клиенты приносят 81% выручки и составляют 81,3% клиентов. Средний заказ B2B — 10 780,75 у.е. из 14 товаров; в среднем у клиента 6 офисов. С января 2018 года приток новых B2B-клиентов резко сократился — рекомендовано усилить привлечение.</p>
 
-              <!-- Задача 3 -->
               <p><strong>Задача 3. Логистика и выбор штата</strong></p>
               <details class="sql-details">
                 <summary>SQL: % успешных доставок по типам</summary>
@@ -1208,15 +1197,15 @@ const jobs = [
     start:2025.33, end:2027.0,
     meta:"Дивизион 'Риски розничного бизнеса'",
     bullets:[
-      "Разрабатывала и оптимизировала ETL-процессы для обработки больших объёмов данных (миллиарды строк) с использованием PySpark и Greenplum.",
-      "Закрывала стратегические ad-hoc-запросы: исследовала жизненные ситуации клиентов в связке с риск-индикаторами, оценивала риски по сегментам клиентов, выявляла причины невалидности клиентских профилей.",
-      "Формирование и выгрузка аналитических отчётов по запросу или на регулярной основе.",
-      "Обработка и ввод данных в информационные системы и базы данных.",
-      "Предобработка, очистка и подготовка данных для дальнейшего анализа.",
-      "Поиск инсайтов, взаимосвязей и закономерностей в данных, их интерпретация.",
-      "Организация сбора, обработки и хранения больших данных (Big Data), включая неструктурированные данные и данные в нестандартном формате.",
-      "Проектирование витрин хранения данных."
+      "Аналитика на данных БКИ: доля Сбера в кредитном долге клиента, причины выбора других банков при наличии одобренного предложения, профиль клиентов, лояльных только Сберу.",
+      "Жизненные ситуации и риск-индикаторы: аналитика жизненных ситуаций и ключевых событий в разрезе клиентской воронки и риск-индикаторов; анализ факторов, снижающих валидность клиентских профилей.",
+      "Доход и PTI/ПДН: анализ факторов расхождений в расчёте ПДН и PTI; сравнение целевой и текущей формул дохода PTI; аналитика данных внешнего эквайринга в Едином доходе PTI; сверка производных компонент и выверка фичей дохода и категории в Единой витрине дохода (ЕВД); оценка количества самозанятых клиентов, покрытых подтверждённым доходом.",
+      "Метрики КП и автоматизация: еженедельный мониторинг ключевых метрик КП (AR, средний одобренный лимит, расчёты); автоматическое информирование по метрикам КП с использованием LLM.",
+      "Витрины и данные: разработка и доработка витрин (OneClick, симуляции кредитных карт / УЛКК, жизненные ситуации); обогащение Клиентской витрины 4 новыми фичами (активность в СБОЛе, валидность профиля, ДБО, согласие для ПК); выгрузки для ПК (невалидность профилей зарплатных клиентов, тербанки/ОСБ, некачественное КИ).",
+      "Стратегия и когорты: перемаппинг правил определения когорт и фичей для Клиентской стратегии; разметка активной клиентской базы по факторам по запросу команды ПК.",
+      "Ad-hoc и сопровождение: обработка ad-hoc-запросов подразделений, выгрузки и разборы кейсов (включая fullapprove для команды потребительского кредитования); ведение календаря внедрений в Confluence."
     ],
+    achievements:"Разрабатывала и оптимизировала витрины данных и отчётность (OneClick, симуляции кредитных карт/УЛКК, жизненные ситуации); обогатила Клиентскую витрину 4 новыми фичами для моделей; провела аналитику на данных БКИ, жизненных ситуаций и риск-индикаторов, ПДН/PTI, внешнего эквайринга и дохода ЕВД; настроила еженедельный мониторинг ключевых метрик КП и автоматическое информирование с использованием LLM; выполнила перемаппинг когорт и фичей для Клиентской стратегии.",
     leaveReason:"Работа в офисе, желание перехода на удалённую работу."
   },
   {
@@ -1575,7 +1564,7 @@ function closeModal(e) {
   }
 }
 
-/* PORTFOLIO ACCORDION + FILTER */
+/* PORTFOLIO */
 function togglePortfolio(headEl){
   const item = headEl.closest('.portfolio-item');
   item.classList.toggle('open');
